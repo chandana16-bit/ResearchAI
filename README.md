@@ -4,7 +4,7 @@ From research question to literature review. Five CrewAI agents (Literature Scou
 Synthesis Strategist, Novelty & Similarity Auditor, Literature Review Writer) search 7 scholarly databases,
 read your PDFs, map research gaps, screen your idea for overlap and write a cited review.
 
-It uses a **free Google Gemini API** (`gemini-2.5-flash`) instead of a local model, so runs are much faster
+It uses a **free Google Gemini API** (`gemini-3.5-flash-lite`) instead of a local model, so runs are much faster
 and need no GPU.
 
 ## Features
