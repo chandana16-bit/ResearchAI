@@ -107,19 +107,53 @@ ResearchAIAgent/
 Python 3.10 to 3.12 (CrewAI may not install on newer versions)
 A Gemini API key from Google AI Studio
 
-## Install
+## ⚙️ Installation & Setup
 git clone https://github.com/chandana16-bit/ResearchAI
 cd ResearchAI
-  
-python -m venv .venv
-Windows PowerShell:  .venv\Scripts\Activate.ps1
-macOS / Linux:       source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env        # Windows: copy .env.example .env
+### 1. Create a Virtual Environment
 
-Open .env and set your key:
+```bash
+python -m venv .venv
+```
+
+### 2. Activate the Virtual Environment
+
+**Windows PowerShell:**
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+**Windows:**
+```powershell
+copy .env.example .env
+```
+
+**macOS / Linux:**
+```bash
+cp .env.example .env
+```
+
+### 5. Add Your Gemini API Key
+
+Open the `.env` file and configure the following:
+
+```env
 MODEL=gemini/gemini-3.5-flash-lite
 GEMINI_API_KEY=your_key_here
+```
 
 ## Run
 uvicorn app.main:app --reload
