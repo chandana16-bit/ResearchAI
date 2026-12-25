@@ -6,8 +6,8 @@ It uses a **Google Gemini API** (`gemini-3.5-flash-lite`) instead of a local mod
 and need no GPU.
 
 ## Features
--Five specialist agents working in sequence (see below)
--Seven sources: arXiv, OpenAlex, Semantic Scholar, Crossref (on by default), plus PubMed, Europe PMC and DBLP
+-Five specialist agents working in sequence (see below)\n
+-Seven sources: arXiv, OpenAlex, Semantic Scholar, Crossref (on by default), plus PubMed, Europe PMC and DBLP\n
 -PDF analysis: upload your own papers (up to 20 MB total)
 -Novelty screening: TF-IDF cosine similarity and phrase-overlap check of your idea against retrieved papers
 -Research depth presets: Quick, Standard or Deep
