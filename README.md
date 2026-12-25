@@ -33,30 +33,74 @@ and need no GPU.
 
 5. **Literature Review Writer:** Writes the final literature review with citations and a complete reference list.
 
-Each agent receives the previous agents' output as context. The backend runs one research job at a time and the UI polls its status.
-Browser (static/index.html)
-   |  REST + polling
-FastAPI (app/main.py)  ->  CrewAI crew (app/crew.py)  ->  Gemini via LiteLLM
-                                   |
-                           Tools (app/tools.py): academic search, web search,
-                           PDF reader, novelty check, BibTeX export
+## Working Structure 
 
-## Working structure
-## End-to-end flow
+```mermaid
+flowchart TB
+    A["👤 User"] --> B["🌐 Research Dashboard<br/>static/index.html"]
+    B --> C["⚡ FastAPI Backend<br/>app/main.py"]
+
+    C --> D["⚙️ Configuration<br/>app/config.py"]
+    D --> E["🤖 CrewAI Multi-Agent System<br/>app/crew.py"]
+
+    C --> F["🛠️ Research Tools<br/>app/tools.py"]
+
+    F --> G["📚 Seven Scholarly Databases"]
+    G --> G1["arXiv"]
+    G --> G2["OpenAlex"]
+    G --> G3["Semantic Scholar"]
+    G --> G4["Crossref"]
+    G --> G5["PubMed"]
+    G --> G6["Europe PMC"]
+    G --> G7["DBLP"]
+
+    F --> H["📄 Uploaded PDF Papers"]
+
+    E --> I["1. Literature Scout"]
+    I --> J["2. PDF & Paper Analyst"]
+    J --> K["3. Synthesis Strategist"]
+    K --> L["4. Novelty & Similarity Auditor"]
+    L --> M["5. Literature Review Writer"]
+
+    G --> I
+    H --> J
+
+    M --> N["📑 Final Research Output"]
+    N --> O["📝 Literature Review"]
+    N --> P["📖 Citations & References"]
+    N --> Q["🔍 Research Gaps & Novelty Results"]
+
+    O --> R["💾 Save Research Run"]
+    P --> R
+    Q --> R
+
+    R --> S["📂 outputs/"]
+    S --> T["📊 Dashboard Results & Export"]
+```
+
 
 ## Project structure
 
+```text
 ResearchAIAgent/
+│
 ├── app/
-│   ├── main.py      # FastAPI routes, job handling, saved runs
-│   ├── crew.py      # agents, tasks and crew definition
-│   ├── tools.py     # search sources, PDF reader, novelty check, BibTeX
-│   └── config.py    # settings, depth presets, citation styles
-├── static/index.html  # dashboard UI
-├── uploads/           # temporary uploaded PDFs
-├── outputs/           # saved runs (JSON)
-├── .env.example
-└── requirements.txt
+│   ├── main.py              # FastAPI routes, job handling, saved runs
+│   ├── crew.py              # Agents, tasks and crew definition
+│   ├── tools.py             # Search sources, PDF reader, novelty check, BibTeX
+│   └── config.py            # Settings, depth presets, citation styles
+│
+├── static/
+│   └── index.html           # Dashboard UI
+│
+├── uploads/                 # Temporary uploaded PDFs
+│
+├── outputs/                 # Saved runs (JSON)
+│
+├── .env.example             # Environment variable template
+│
+└── requirements.txt         # Project dependencies
+```
 
 ## Getting started
 ## Prerequisites
@@ -64,8 +108,8 @@ Python 3.10 to 3.12 (CrewAI may not install on newer versions)
 A Gemini API key from Google AI Studio
 
 ## Install
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/chandana16-bit/ResearchAI
+cd ResearchAI
   
 python -m venv .venv
 Windows PowerShell:  .venv\Scripts\Activate.ps1
